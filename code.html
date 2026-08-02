@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Antview Technologies | Engineering Excellence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#cac6c3",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-secondary-container": "#b7b5b4",
+                        "secondary": "#c8c6c5",
+                        "surface-variant": "#343535",
+                        "on-surface-variant": "#c4c7c7",
+                        "tertiary-container": "#0b0a09",
+                        "surface-container-highest": "#343535",
+                        "secondary-container": "#474746",
+                        "surface-dim": "#121414",
+                        "surface-container-lowest": "#0d0e0f",
+                        "on-surface": "#e3e2e2",
+                        "inverse-primary": "#5f5e5e",
+                        "surface": "#121414",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#313030",
+                        "outline-variant": "#444748",
+                        "primary-container": "#0a0a0a",
+                        "inverse-surface": "#e3e2e2",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#32302f",
+                        "surface-container": "#1e2020",
+                        "on-primary-fixed-variant": "#474646",
+                        "surface-bright": "#383939",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-background": "#e3e2e2",
+                        "on-tertiary-fixed-variant": "#484645",
+                        "surface-tint": "#c9c6c5",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "on-tertiary-container": "#7c7977",
+                        "background": "#121414",
+                        "outline": "#8e9192",
+                        "surface-container-low": "#1a1c1c",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#2f3131",
+                        "on-primary-container": "#7b7979",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-container-high": "#292a2a",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-secondary": "#313030",
+                        "on-error": "#690005",
+                        "primary": "#c9c6c5",
+                        "tertiary": "#cac6c3",
+                        "on-tertiary-fixed": "#1d1b1a",
+                        "tertiary-fixed": "#e6e1df",
+                        "error-container": "#93000a",
+                        "brand-electric": "#0066FF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-mobile": "24px",
+                        "gutter": "32px",
+                        "unit": "8px",
+                        "section-gap": "160px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Geist"],
+                        "headline-md-mobile": ["Geist"],
+                        "subheader": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Geist"],
+                        "display-2xl": ["Geist"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-md-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "subheader": ["14px", {"lineHeight": "20px", "letterSpacing": "0.15em", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                        "display-2xl": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #E3E2E2;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .chamfer-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        .chamfer-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            pointer-events: none;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-glow-blue:hover {
+            text-shadow: 0 0 20px rgba(0, 102, 255, 0.4);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(0, 102, 255, 0.08) 0%, transparent 60%);
+        }
+    </style>
+</head>
+<body class="font-body-md">
+<div class="noise-overlay"></div>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10">
+<div class="flex justify-between items-center w-full px-margin-desktop py-6 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<img alt="Antview Logo" class="w-10 h-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATIcBXms8Yuc8jPW-85M9QH9ezbDAOS_5wpILc5ORYkE8C9S61WpzdJr5tmBGUjAHpcVOai_DCJsktS4eHkb4s9E1JCtvP47kTxEpPmZ1kWog3rl22Ljlv2g-Hdc747BMBroOqazRUDIoa8P0_WI9b11zzQus6hUh9jV1f58jFFEcPekUDcPsADsgjplSrqB7o_k6SYZo6dzJYfdRRIfUdw1uhsot731aDVnOM46YHKxrFPjWwUi9d"/>
+<span class="font-display-lg text-[24px] font-bold text-on-surface dark:text-on-surface tracking-tighter">Antview</span>
+</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-subheader text-subheader uppercase tracking-widest text-primary font-bold border-b-2 border-primary pb-1" href="#">Services</a>
+<a class="font-subheader text-subheader uppercase tracking-widest text-on-surface-variant/70 hover:text-on-surface transition-colors" href="#">Work</a>
+<a class="font-subheader text-subheader uppercase tracking-widest text-on-surface-variant/70 hover:text-on-surface transition-colors" href="#">Process</a>
+<a class="font-subheader text-subheader uppercase tracking-widest text-on-surface-variant/70 hover:text-on-surface transition-colors" href="#">Stack</a>
+</div>
+<button class="bg-on-surface text-surface px-8 py-3 font-subheader text-subheader uppercase tracking-widest hover:opacity-80 transition-all active:scale-95">
+                Start Project
+            </button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24">
+<!-- STITCH_SHADER_START:ANIMATION_1 class="absolute inset-0 w-full h-full -z-10" -->
+<div class="absolute inset-0 w-full h-full -z-10" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+float noise(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 mouse = u_mouse / u_resolution;
+    
+    // Create a dark, moody gradient base
+    vec3 color1 = vec3(0.039, 0.039, 0.039); // Near Black
+    vec3 color2 = vec3(0.01, 0.02, 0.05); // Deep Midnight Blue
+    
+    // Dynamic light based on mouse and time
+    float dist = distance(uv, mouse);
+    float glow = 0.05 / (dist + 0.5);
+    
+    // Electric blue accent flow
+    float flow = sin(uv.x * 3.0 + u_time * 0.5) * 0.5 + 0.5;
+    vec3 accent = vec3(0.0, 0.4, 1.0) * glow * flow;
+    
+    vec3 finalColor = mix(color1, color2, uv.y) + accent;
+    
+    // Add subtle noise texture
+    float n = (noise(uv * u_time) - 0.5) * 0.02;
+    finalColor += n;
+    
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+<div class="absolute inset-0 hero-gradient -z-10"></div>
+<div class="max-w-container-max mx-auto px-margin-desktop w-full grid grid-cols-12 gap-gutter">
+<div class="col-span-12 lg:col-span-10 xl:col-span-8 space-y-12">
+<img alt="Antview Logo Large" class="w-20 h-20 md:w-24 md:h-24 opacity-80 mb-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATIcBXms8Yuc8jPW-85M9QH9ezbDAOS_5wpILc5ORYkE8C9S61WpzdJr5tmBGUjAHpcVOai_DCJsktS4eHkb4s9E1JCtvP47kTxEpPmZ1kWog3rl22Ljlv2g-Hdc747BMBroOqazRUDIoa8P0_WI9b11zzQus6hUh9jV1f58jFFEcPekUDcPsADsgjplSrqB7o_k6SYZo6dzJYfdRRIfUdw1uhsot731aDVnOM46YHKxrFPjWwUi9d"/>
+<h1 class="font-display-2xl text-display-2xl tracking-tighter leading-[1.05] max-w-4xl">
+                        Building the <span class="text-brand-electric">Intelligence</span> of Tomorrow.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant/80 max-w-xl">
+                        World-class software engineering for the next era of innovation. We architect systems that redefine scalability and performance.
+                    </p>
+<div class="flex flex-wrap gap-6 pt-4">
+<button class="bg-brand-electric text-white px-10 py-5 font-subheader text-subheader uppercase tracking-widest hover:shadow-[0_0_30px_rgba(0,102,255,0.4)] transition-all">
+                            Start Project
+                        </button>
+<button class="border border-outline-variant/40 text-on-surface px-10 py-5 font-subheader text-subheader uppercase tracking-widest hover:bg-white/5 transition-all">
+                            View Work
+                        </button>
+</div>
+</div>
+<div class="col-span-12 mt-20 flex flex-wrap gap-12 md:gap-24 border-t border-outline-variant/10 pt-12">
+<div>
+<div class="font-display-lg text-[40px] font-bold text-on-surface">50+</div>
+<div class="font-subheader text-label-sm uppercase tracking-[0.2em] text-on-surface-variant">Global Awards</div>
+</div>
+<div>
+<div class="font-display-lg text-[40px] font-bold text-on-surface">12M+</div>
+<div class="font-subheader text-label-sm uppercase tracking-[0.2em] text-on-surface-variant">Active Users</div>
+</div>
+<div>
+<div class="font-display-lg text-[40px] font-bold text-on-surface">99.9%</div>
+<div class="font-subheader text-label-sm uppercase tracking-[0.2em] text-on-surface-variant">Engineering Uptime</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trusted By -->
+<section class="py-24 border-y border-outline-variant/5">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<p class="font-subheader text-label-sm uppercase tracking-[0.3em] text-center text-on-surface-variant/40 mb-12">Engineering Partners</p>
+<div class="flex flex-wrap justify-between items-center gap-12 opacity-50 grayscale contrast-200">
+<span class="font-display-lg text-[28px] font-black tracking-widest">NEXUS CORE</span>
+<span class="font-display-lg text-[28px] font-black tracking-widest">AETHER DYNAMICS</span>
+<span class="font-display-lg text-[28px] font-black tracking-widest">VERTEX AI</span>
+<span class="font-display-lg text-[28px] font-black tracking-widest">VANGUARD LABS</span>
+</div>
+</div>
+</section>
+<!-- Services (Bento Grid) -->
+<section class="py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="mb-24 flex justify-between items-end">
+<div class="max-w-2xl">
+<span class="font-subheader text-label-sm uppercase tracking-[0.3em] text-brand-electric">Capabilities</span>
+<h2 class="font-display-lg text-display-lg mt-4">Precision-engineered digital solutions.</h2>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- AI Systems (Massive) -->
+<div class="col-span-12 lg:col-span-8 glass-panel p-12 relative overflow-hidden group">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-brand-electric text-[48px] mb-8">psychology</span>
+<h3 class="font-display-lg text-headline-md mb-6">AI Systems</h3>
+<p class="font-body-lg text-on-surface-variant/70 max-w-md">Developing proprietary LLMs, agentic workflows, and predictive analytics engines at scale.</p>
+<div class="mt-12 flex gap-3 flex-wrap">
+<span class="bg-on-surface/5 px-4 py-2 font-label-sm uppercase tracking-tighter">Neural Networks</span>
+<span class="bg-on-surface/5 px-4 py-2 font-label-sm uppercase tracking-tighter">Computer Vision</span>
+<span class="bg-on-surface/5 px-4 py-2 font-label-sm uppercase tracking-tighter">NLP Pipeline</span>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-64 h-64 bg-brand-electric/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 group-hover:bg-brand-electric/20 transition-all duration-700"></div>
+</div>
+<!-- Enterprise Software (Vertical) -->
+<div class="col-span-12 lg:col-span-4 glass-panel p-12 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-brand-electric text-[48px] mb-8">deployed_code</span>
+<h3 class="font-display-lg text-headline-md mb-6">Enterprise Software</h3>
+<p class="font-body-md text-on-surface-variant/70">Secure, distributed systems built for high-concurrency and mission-critical performance.</p>
+</div>
+<div class="mt-12 pt-8 border-t border-outline-variant/10">
+<a class="group flex items-center gap-3 font-subheader text-label-sm uppercase tracking-widest text-brand-electric" href="#">
+                                View Architecture <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Design Engineering (Horizontal) -->
+<div class="col-span-12 glass-panel p-12 flex flex-col md:flex-row justify-between items-start md:items-center">
+<div class="max-w-xl">
+<span class="material-symbols-outlined text-brand-electric text-[48px] mb-8">architecture</span>
+<h3 class="font-display-lg text-headline-md mb-4">Design Engineering</h3>
+<p class="font-body-lg text-on-surface-variant/70">Bridging the gap between hyper-aesthetic design and complex front-end performance.</p>
+</div>
+<div class="mt-8 md:mt-0 flex flex-wrap gap-4">
+<div class="h-32 w-48 bg-surface-container border border-outline-variant/20 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="A macro shot of a sleek, brushed metal surface with glowing geometric light patterns reflecting off it, embodying premium tech design." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCe-sGt5GiuvwYzv_jsnblbrfzQL9kigVCPFx-bCNDzYtoRoruEnzCCuQt9JVxPX2ItPFsE2m9AZ_8b_c9mqDS7lkNRe2jdjtJHgr0NG7blgdZ259DxLI9l7c0MOmaHZZlpWiPo6aseP7pXkZCjNGMRF_riVBKqcSIMvxZ77_RFqHgZsMaOXuiCPeU4zM-oYzWRm5LC5gG8DH1utqC2ne1qYB-eOsUHgo78qoyZwLBqgxkGKj6khDVu')"></div>
+</div>
+<div class="h-32 w-48 bg-surface-container border border-outline-variant/20 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-700" data-alt="A minimalist architectural detail of a futuristic building facade, with high-contrast sharp angles and pristine white light hitting charcoal grey concrete." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA2e_e5e9YCsyWnFabi8rwFRobkJP6Z3BjWJkvk8BXUXpmpNQ810wQYfdxtPm-EOYpQ8adUXmwzhLFvadRo0oh9bMLWaQMgygzSeda9ysxDHpDiPBzTxwXX6ZBPXeOCWDGsgxHV6OV2nUgIliKoGdi7M9CgAsZxXr4n4NTowjRHmTc0sM-5MKbIqii7F9lfsCC2mR3mOejmBPKMmIwM1_WaLSRLEsVOFvb6cKp-pbximULz3_ipAr4h')"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us (Asymmetric) -->
+<section class="py-section-gap bg-surface-container-low/30">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 lg:col-span-5 mb-12 lg:mb-0">
+<span class="font-subheader text-label-sm uppercase tracking-[0.3em] text-brand-electric">Philosophy</span>
+<h2 class="font-display-lg text-display-lg mt-6 leading-tight">Built for the next decade, not just the next launch.</h2>
+<p class="font-body-lg text-on-surface-variant/70 mt-8 mb-12">We avoid technical debt by adhering to rigorous engineering standards and an uncompromising culture of quality.</p>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-on-surface/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-brand-electric">verified</span>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] mb-2 uppercase tracking-wide">99.99% Reliability</h4>
+<p class="text-on-surface-variant/60 font-body-md">Redundant systems architecture for zero downtime applications.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-on-surface/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-brand-electric">speed</span>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] mb-2 uppercase tracking-wide">Performance Driven</h4>
+<p class="text-on-surface-variant/60 font-body-md">Low-latency data processing pipelines that scale with your growth.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-7 grid grid-cols-2 gap-8 pl-0 lg:pl-12">
+<div class="mt-24">
+<div class="chamfer-border aspect-[3/4] bg-surface-container p-12 group">
+<h3 class="font-display-lg text-[24px] mb-4">Engineering First</h3>
+<p class="text-on-surface-variant/60 mb-8">Our core focus is technical excellence. We build robust systems that handle millions of requests without breaking a sweat.</p>
+<div class="w-full h-48 bg-cover bg-center grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A close-up shot of complex circuit board traces glowing with soft cyan light against a dark matte black substrate, symbolizing deep engineering mastery." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA9T06b_tsXjsNScMq5KKoK5vQNnVI1UqmPrrLCcG4ndjJ9izrEd0ZjQjSqDfRyWXE5vdnuYHoh06qRV6lLHOKG7Ea5OrdD96sve3WNNYqeaLlonZcp1FrNNVs6pnVMLTaGikCVh9_iePbTqw-W0TAy2Jn4YFwXxQpb1KmfvdMq2zxExX0kIZ03ccOskGLn2MwqzERcHk0eDFQ2D0qIp10sUzvZMwHBjs26ur1r7l3UxMscry1NZ0Zr')"></div>
+</div>
+</div>
+<div>
+<div class="chamfer-border aspect-[3/4] bg-surface-container p-12 group">
+<h3 class="font-display-lg text-[24px] mb-4">Future-Proof</h3>
+<p class="text-on-surface-variant/60 mb-8">Scalability is in our DNA. We architect solutions using modern stacks that adapt as technologies evolve over time.</p>
+<div class="w-full h-48 bg-cover bg-center grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Abstract 3D visualization of a dynamic data network with glowing nodes and fiber-optic like connections in a deep navy blue and electric blue color space." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4fuGq8RwuOF0uV0yd4p0Dqby6PxmLgVt-9DduLdYvKrZg3gRRPxveODh0DBsR3eNi7HOqyRvyKiDmHymGppqE5PHbndos18XqF6VH1wZyz7_DnJQrkTNSTuUGlOgv_4AqOKNTIK_geGSpQ9AtzRnbBqIBzUDz8lNMWci_uUNBfFkZTxnsLZ7p26Ph58bhEUqyOuL6uaYGmCTlW_BIlLCpL_sAVPO3C0EuLc8om_kgCMUnc59rKl5Q')"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Case Studies (Editorial) -->
+<section class="py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex justify-between items-end mb-24 border-b border-outline-variant/10 pb-12">
+<h2 class="font-display-lg text-display-lg tracking-tighter">Selected Works</h2>
+<a class="font-subheader text-subheader uppercase tracking-widest text-on-surface-variant hover:text-brand-electric transition-colors" href="#">All Projects [12]</a>
+</div>
+<div class="grid grid-cols-12 gap-y-32 gap-x-gutter">
+<!-- Project 1 -->
+<div class="col-span-12 lg:col-span-7">
+<div class="relative overflow-hidden aspect-video bg-surface-container mb-8 group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-1000" data-alt="A sophisticated digital dashboard showing complex real-time global logistics data, featuring ultra-thin lines and subtle glowing blue accents on a dark UI." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDqxaPgPyLM3iyPLn4eMF0uFhgzLP8I36L-9nJoXASRMJorg1Hi693BX2U9rAD-dYOIYzNh7rVhC6qDLHUA1ndKkrJY5iu7bBQjoAYYnPEXhKq7eBamL8A04UGmP-HUfNI29KAoPqcKGCt-cyaqB490SEiwUnFvFyb9JkgpR6IkQKuur1a8H7TPDGuyVqolc7eqnRyMqsHgUST6tDLjRg6kjg7zsGioVRJoZHXJ8Kd6_PJDNWxxJJE')"></div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<span class="font-subheader text-label-sm uppercase tracking-widest text-on-surface-variant/50">01 / Fintech Ecosystem</span>
+<h3 class="font-display-lg text-headline-md mt-2">Project Cypher</h3>
+</div>
+<span class="material-symbols-outlined text-[32px]">north_east</span>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="col-span-12 lg:col-span-4 lg:col-start-9 lg:mt-32">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container mb-8 group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-1000" data-alt="A hyper-realistic 3D rendering of a glass turbine engine core, with blue plasma energy flowing through it, signifying high-performance computational engines." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCF502wqTQsCAfiR8KUcL66Eufgx351H_5ELFpAzJrI_qU33s71CfB0lzo-hSoOQG4ygxQOA9GTXly2gcSlO0VI_yVne7Mpx9g8vrURl2wI822e3VNBKGkz_0IdOVtqWtUxqlIcjILRqDraWCfrbDn7bXSDu8LWgDUyCyAHjHRc9cDQrJQJI4dOsNk5BImtt1OlUCAAbdPbAZL4UOVMTtl2LSvKzWi3sv-1D_IGlKb2gC5R5_ZX99el')"></div>
+</div>
+<div>
+<span class="font-subheader text-label-sm uppercase tracking-widest text-on-surface-variant/50">02 / AI Compute</span>
+<h3 class="font-display-lg text-headline-md mt-2">The Aura Engine</h3>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="col-span-12 lg:col-span-8 lg:col-start-3">
+<div class="relative overflow-hidden aspect-[21/9] bg-surface-container mb-8 group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-1000" data-alt="A panoramic screenshot of a sleek, modern operating system interface with transparent glass elements and minimalist iconography, glowing softly against a dark environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-9KYWLQ_87MGv40UGBd02WykinmITnT029P70l1kLvAzLU7hWhVlsRw_etHkn_u80rwjJ68pUnhxc1pemf4zIgTai7dlHDp6JlVrutEKwfEQBwR3r54kj_BsjiC47uxsQFw7BGF4dw4nXPi_1yNLbfeOi5aYWNuK5j39NoGvWqdpvdVKM1UJB74vSydw5VQZpCzWn5vAkXrMaKrCxQdY2mzfvxM9oXloQbVeRKUyblcT2et4YXYeT')"></div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<span class="font-subheader text-label-sm uppercase tracking-widest text-on-surface-variant/50">03 / Platform Architecture</span>
+<h3 class="font-display-lg text-headline-md mt-2">Lumina OS</h3>
+</div>
+<span class="material-symbols-outlined text-[32px]">north_east</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Process (Vertical Timeline) -->
+<section class="py-section-gap relative overflow-hidden">
+<div class="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-electric/5 rounded-full blur-[200px] -z-10 translate-x-1/2"></div>
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-12 gap-gutter">
+<div class="col-span-12 lg:col-span-4 mb-24 lg:mb-0">
+<h2 class="font-display-lg text-display-lg sticky top-32">How we build excellence.</h2>
+</div>
+<div class="col-span-12 lg:col-span-8 space-y-32">
+<div class="relative pl-12 border-l border-brand-electric/20">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-electric shadow-[0_0_15px_rgba(0,102,255,0.8)]"></div>
+<span class="font-display-lg text-[64px] text-on-surface-variant/10 leading-none">01</span>
+<h3 class="font-headline-md text-headline-md mt-4 mb-4">Discovery</h3>
+<p class="font-body-lg text-on-surface-variant/70 max-w-xl">Intensive strategy workshops to define the technical requirements and business goals of your project.</p>
+</div>
+<div class="relative pl-12 border-l border-brand-electric/20">
+<div class="absolute -left-[5px] top-0 w-[10px] h-[10px] rounded-full bg-on-surface-variant/20"></div>
+<span class="font-display-lg text-[64px] text-on-surface-variant/10 leading-none">02</span>
+<h3 class="font-headline-md text-headline-md mt-4 mb-4">Architecture</h3>
+<p class="font-body-lg text-on-surface-variant/70 max-w-xl">Deep systems design focusing on data schemas, infrastructure blueprints, and integration points.</p>
+</div>
+<div class="relative pl-12 border-l border-brand-electric/20">
+<div class="absolute -left-[5px] top-0 w-[10px] h-[10px] rounded-full bg-on-surface-variant/20"></div>
+<span class="font-display-lg text-[64px] text-on-surface-variant/10 leading-none">03</span>
+<h3 class="font-headline-md text-headline-md mt-4 mb-4">Development</h3>
+<p class="font-body-lg text-on-surface-variant/70 max-w-xl">Iterative, high-velocity coding with a focus on modularity, clean architecture, and exhaustive documentation.</p>
+</div>
+<div class="relative pl-12 border-l border-brand-electric/20">
+<div class="absolute -left-[5px] top-0 w-[10px] h-[10px] rounded-full bg-on-surface-variant/20"></div>
+<span class="font-display-lg text-[64px] text-on-surface-variant/10 leading-none">04</span>
+<h3 class="font-headline-md text-headline-md mt-4 mb-4">Precision QA</h3>
+<p class="font-body-lg text-on-surface-variant/70 max-w-xl">Automated testing, penetration audits, and stress testing to ensure the highest standard of reliability.</p>
+</div>
+<div class="relative pl-12">
+<div class="absolute -left-[5px] top-0 w-[10px] h-[10px] rounded-full bg-on-surface-variant/20"></div>
+<span class="font-display-lg text-[64px] text-on-surface-variant/10 leading-none">05</span>
+<h3 class="font-headline-md text-headline-md mt-4 mb-4">Launch</h3>
+<p class="font-body-lg text-on-surface-variant/70 max-w-xl">Seamless deployment pipelines and ongoing performance monitoring to ensure immediate success.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Tech Stack -->
+<section class="py-section-gap border-t border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<span class="font-subheader text-label-sm uppercase tracking-[0.3em] text-brand-electric">The Stack</span>
+<h2 class="font-display-lg text-display-lg mt-6 mb-24">Forged in cutting-edge tech.</h2>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+<div class="glass-panel py-12 flex flex-col items-center gap-4 hover:border-brand-electric/40 transition-all cursor-default group">
+<div class="w-12 h-12 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[48px]">terminal</span>
+</div>
+<span class="font-subheader text-label-sm uppercase tracking-widest">Rust</span>
+</div>
+<div class="glass-panel py-12 flex flex-col items-center gap-4 hover:border-brand-electric/40 transition-all cursor-default group">
+<div class="w-12 h-12 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[48px]">code</span>
+</div>
+<span class="font-subheader text-label-sm uppercase tracking-widest">Go</span>
+</div>
+<div class="glass-panel py-12 flex flex-col items-center gap-4 hover:border-brand-electric/40 transition-all cursor-default group">
+<div class="w-12 h-12 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[48px]">javascript</span>
+</div>
+<span class="font-subheader text-label-sm uppercase tracking-widest">TypeScript</span>
+</div>
+<div class="glass-panel py-12 flex flex-col items-center gap-4 hover:border-brand-electric/40 transition-all cursor-default group">
+<div class="w-12 h-12 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[48px]">data_object</span>
+</div>
+<span class="font-subheader text-label-sm uppercase tracking-widest">Python</span>
+</div>
+<div class="glass-panel py-12 flex flex-col items-center gap-4 hover:border-brand-electric/40 transition-all cursor-default group">
+<div class="w-12 h-12 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[48px]">flutter</span>
+</div>
+<span class="font-subheader text-label-sm uppercase tracking-widest">React</span>
+</div>
+<div class="glass-panel py-12 flex flex-col items-center gap-4 hover:border-brand-electric/40 transition-all cursor-default group">
+<div class="w-12 h-12 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[48px]">cloud</span>
+</div>
+<span class="font-subheader text-label-sm uppercase tracking-widest">AWS</span>
+</div>
+<div class="glass-panel py-12 flex flex-col items-center gap-4 hover:border-brand-electric/40 transition-all cursor-default group">
+<div class="w-12 h-12 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[48px]">database</span>
+</div>
+<span class="font-subheader text-label-sm uppercase tracking-widest">PostgreSQL</span>
+</div>
+<div class="glass-panel py-12 flex flex-col items-center gap-4 hover:border-brand-electric/40 transition-all cursor-default group">
+<div class="w-12 h-12 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[48px]">hub</span>
+</div>
+<span class="font-subheader text-label-sm uppercase tracking-widest">GraphQL</span>
+</div>
+<div class="glass-panel py-12 flex flex-col items-center gap-4 hover:border-brand-electric/40 transition-all cursor-default group">
+<div class="w-12 h-12 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[48px]">storage</span>
+</div>
+<span class="font-subheader text-label-sm uppercase tracking-widest">Docker</span>
+</div>
+<div class="glass-panel py-12 flex flex-col items-center gap-4 hover:border-brand-electric/40 transition-all cursor-default group">
+<div class="w-12 h-12 grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[48px]">view_in_ar</span>
+</div>
+<span class="font-subheader text-label-sm uppercase tracking-widest">Three.js</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-section-gap relative overflow-hidden bg-primary-container">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center relative z-10">
+<h2 class="font-display-2xl text-[80px] md:text-[120px] tracking-tighter leading-none mb-12">Ready to build?</h2>
+<p class="font-body-lg text-on-surface-variant/70 max-w-2xl mx-auto mb-16">Join the league of market leaders who leverage Antview to architect their future. Let's start the conversation today.</p>
+<button class="bg-brand-electric text-white px-16 py-8 font-display-lg text-[20px] uppercase tracking-widest hover:shadow-[0_0_50px_rgba(0,102,255,0.6)] transition-all transform hover:-translate-y-1">
+                    Start Project
+                </button>
+</div>
+<!-- Atmospheric glow -->
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[120%] h-[300px] bg-brand-electric/10 blur-[120px] rounded-full"></div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-surface border-t border-outline-variant/10 py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-4 mb-8">
+<img alt="Antview Logo" class="w-8 h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATIcBXms8Yuc8jPW-85M9QH9ezbDAOS_5wpILc5ORYkE8C9S61WpzdJr5tmBGUjAHpcVOai_DCJsktS4eHkb4s9E1JCtvP47kTxEpPmZ1kWog3rl22Ljlv2g-Hdc747BMBroOqazRUDIoa8P0_WI9b11zzQus6hUh9jV1f58jFFEcPekUDcPsADsgjplSrqB7o_k6SYZo6dzJYfdRRIfUdw1uhsot731aDVnOM46YHKxrFPjWwUi9d"/>
+<span class="font-display-lg text-[24px] font-bold text-on-surface tracking-tighter">Antview</span>
+</div>
+<p class="font-body-md text-on-surface-variant/60 max-w-[200px]">Next-generation engineering for visionary companies.</p>
+</div>
+<div class="space-y-4">
+<h5 class="font-subheader text-label-sm uppercase tracking-widest text-on-surface mb-6">Contact</h5>
+<a class="block font-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="mailto:hello@antview.tech">hello@antview.tech</a>
+<span class="block font-body-md text-on-surface-variant">+1 (555) 012-3456</span>
+</div>
+<div class="space-y-4">
+<h5 class="font-subheader text-label-sm uppercase tracking-widest text-on-surface mb-6">Social</h5>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-on-surface-variant hover:text-on-surface transition-colors focus:underline decoration-primary underline-offset-4" href="#">LinkedIn</a>
+<a class="font-body-md text-on-surface-variant hover:text-on-surface transition-colors focus:underline decoration-primary underline-offset-4" href="#">Twitter</a>
+</div>
+</div>
+<div class="space-y-4">
+<h5 class="font-subheader text-label-sm uppercase tracking-widest text-on-surface mb-6">Legal</h5>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-on-surface-variant hover:text-on-surface transition-colors focus:underline decoration-primary underline-offset-4" href="#">Privacy Policy</a>
+<a class="font-body-md text-on-surface-variant hover:text-on-surface transition-colors focus:underline decoration-primary underline-offset-4" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop mt-24 pt-12 border-t border-outline-variant/10 text-center md:text-left">
+<span class="font-body-md text-body-md text-on-surface-variant/40">© 2024 Antview Technologies. Engineering Excellence.</span>
+</div>
+</footer>
+<script>
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Hover effect for interactive elements
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                // Subtle interaction logic can go here
+            });
+        });
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.add('py-6');
+                nav.classList.remove('py-4');
+            }
+        });
+    </script>
+</body></html>
